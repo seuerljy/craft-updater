@@ -21,6 +21,7 @@ enum PreviewState {
     Apps,
     Form,
     Installer,
+    Notes,
     Warning,
     Remove,
 }
@@ -44,6 +45,7 @@ impl PreviewState {
                     "apps" => Self::Apps,
                     "form" => Self::Form,
                     "installer" => Self::Installer,
+                    "notes" => Self::Notes,
                     "warning" => Self::Warning,
                     "remove" => Self::Remove,
                     _ => Self::Available,
@@ -230,6 +232,7 @@ fn apply_preview(ui: &MainWindow, state: PreviewState) {
         | PreviewState::Apps
         | PreviewState::Form
         | PreviewState::Installer
+        | PreviewState::Notes
         | PreviewState::Warning
         | PreviewState::Remove => {
             ui.set_active_tab(AppTab::Update);
@@ -248,6 +251,15 @@ fn apply_preview(ui: &MainWindow, state: PreviewState) {
             match state {
                 PreviewState::Form => fill_form(ui, &["data"]),
                 PreviewState::Installer => fill_installer_form(ui),
+                PreviewState::Notes => {
+                    ui.set_release_notes_available(true);
+                    ui.set_show_release_notes(true);
+                    ui.set_release_notes_heading("What's new in v1.5.0".into());
+                    ui.set_release_notes_text(
+                        "• Faster startup on Windows 11\n• Fixed tray menu not opening after resume\n• New compact update summary\n\nFull changelog: https://github.com/owner/demo/releases/tag/v1.5.0"
+                            .into(),
+                    );
+                }
                 PreviewState::Warning => fill_form(ui, &["data", "config.json"]),
                 PreviewState::Remove => {
                     // El cambio de `app-id` cierra la confirmación: se procesa antes de abrirla.
@@ -497,6 +509,8 @@ fn wire_preview_callbacks(ui: &MainWindow) {
     ui.on_edit_app(|| eprintln!("[preview] edit-app"));
     ui.on_export_app(|| eprintln!("[preview] export-app"));
     ui.on_remove_app(|| eprintln!("[preview] remove-app"));
+    ui.on_toggle_release_notes(|| eprintln!("[preview] toggle-release-notes"));
+    ui.on_close_release_notes(|| eprintln!("[preview] close-release-notes"));
     ui.on_open_token_dialog(|| eprintln!("[preview] open-token-dialog"));
     ui.on_close_token_dialog(|| eprintln!("[preview] close-token-dialog"));
     ui.on_save_token(|t| eprintln!("[preview] save-token: {t}"));

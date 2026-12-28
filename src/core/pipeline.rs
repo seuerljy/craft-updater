@@ -1500,6 +1500,7 @@ mod tests {
             download_url: "https://example.invalid/pkg.zip".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-12T00:00:00Z".to_string(),
+            notes: String::new(),
         };
 
         let source = FakeReleaseSource {
@@ -1562,6 +1563,7 @@ mod tests {
             download_url: "https://example.invalid/pkg.zip".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-12T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release,
@@ -1613,6 +1615,7 @@ mod tests {
             download_url: "https://example.invalid/pkg.zip".to_string(),
             sha256_digest: Some("0000deadbeef".to_string()),
             checked_at: "2026-12-12T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release: bad_release.clone(),
@@ -1645,6 +1648,7 @@ mod tests {
             download_url: "https://example.invalid/pkg.zip".to_string(),
             sha256_digest: None,
             checked_at: "2026-12-12T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let mut events = Vec::new();
         run_update(
@@ -1683,6 +1687,7 @@ mod tests {
             download_url: "https://example.invalid/pkg.zip".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-12T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release: release.clone(),
@@ -1743,6 +1748,7 @@ mod tests {
             download_url: "https://example.invalid/pkg.zip".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-12T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release: release.clone(),
@@ -1791,6 +1797,7 @@ mod tests {
             download_url: "https://example.invalid/pkg.zip".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-12T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release: release.clone(),
@@ -1937,6 +1944,7 @@ mod tests {
             download_url: "https://example.invalid/demo.zip".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-16T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release: release.clone(),
@@ -1983,6 +1991,7 @@ mod tests {
             download_url: "https://example.invalid/pkg.zip".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-16T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release: release.clone(),
@@ -2038,6 +2047,7 @@ mod tests {
             download_url: "https://example.invalid/pkg.zip".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-16T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release: release.clone(),
@@ -2099,6 +2109,7 @@ mod tests {
             download_url: "https://example.invalid/pkg.zip".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-16T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release,
@@ -2137,6 +2148,7 @@ mod tests {
             download_url: "https://example.invalid/pkg.zip".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-16T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release: release.clone(),
@@ -2228,6 +2240,7 @@ mod tests {
             download_url: "https://example.invalid/Setup-1.1.0.EXE".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-16T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release: release.clone(),
@@ -2275,6 +2288,7 @@ mod tests {
             download_url: "https://example.invalid/tool.exe".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-16T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release: release.clone(),
@@ -2319,6 +2333,7 @@ mod tests {
             download_url: "https://example.invalid/tool.exe".to_string(),
             sha256_digest: Some("0000deadbeef".to_string()),
             checked_at: "2026-12-16T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release: release.clone(),
@@ -2374,6 +2389,7 @@ mod tests {
             download_url: "https://example.invalid/tool.exe".to_string(),
             sha256_digest: Some(sha),
             checked_at: "2026-12-16T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let source = FakeReleaseSource {
             release: release.clone(),
@@ -2441,6 +2457,7 @@ mod tests {
                 download_url: "https://example.invalid/tool.exe".to_string(),
                 sha256_digest: Some(sha256_bytes(&bytes)),
                 checked_at: "2026-12-18T00:00:00Z".to_string(),
+                notes: String::new(),
             };
             let source = FakeReleaseSource {
                 release: release.clone(),
@@ -2520,6 +2537,7 @@ mod tests {
             download_url: "https://example.invalid/demo-1.1.0.zip".to_string(),
             sha256_digest: Some(zip_sha),
             checked_at: "2026-12-16T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let zip_source = FakeReleaseSource {
             release: zip_release.clone(),
@@ -2538,6 +2556,7 @@ mod tests {
             download_url: "https://example.invalid/tool-2.0.0.exe".to_string(),
             sha256_digest: Some(exe_sha),
             checked_at: "2026-12-16T00:00:00Z".to_string(),
+            notes: String::new(),
         };
         let exe_source = FakeReleaseSource {
             release: exe_release.clone(),
@@ -2765,6 +2784,7 @@ mod tests {
             download_url: "https://example.invalid/vectorcraft-1.1.0-setup.exe".to_string(),
             sha256_digest: Some(sha256_bytes(setup_bytes)),
             checked_at: "2026-12-16T00:00:00Z".to_string(),
+            notes: String::new(),
         }
     }
 
