@@ -2906,7 +2906,7 @@ mod tests {
         assert_eq!(
             calls[0].args,
             format!(
-                "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=\"{}\"",
+                "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=\"{}\" /MERGETASKS=\"!desktopicon\"",
                 dir.path().display()
             )
         );
@@ -3147,7 +3147,7 @@ mod tests {
         assert_eq!(
             calls[0].args,
             format!(
-                "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=\"{}\"",
+                "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=\"{}\" /MERGETASKS=\"!desktopicon\"",
                 dir.path().display()
             )
         );
